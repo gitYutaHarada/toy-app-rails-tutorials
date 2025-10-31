@@ -1,0 +1,48 @@
+# PostgreSQL.
+#
+#   Ensure the pg gem is defined in your Gemfile
+#   gem "pg"
+#
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+  username: postgres
+  password: "yuta101075" # <-- 【重要】インストール時に設定したパスワードに変更してください
+  host: localhost
+
+development:
+  <<: *default
+  database: toy_app_development
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  <<: *default
+  database: toy_app_test
+
+
+# Store production database in the storage/ directory, which by default
+# is mounted as a persistent Docker volume in config/deploy.yml.
+production:
+  primary:
+    <<: *default
+    database: toy_app_production
+    # 本番環境では通常、以下のように環境変数から読み込みます
+    # username: <%= ENV['YOUR_APP_DATABASE_USERNAME'] %>
+    # password: <%= ENV['YOUR_APP_DATABASE_PASSWORD'] %>
+    # host:     <%= ENV['YOUR_APP_DATABASE_HOST'] %>
+  cache:
+    <<: *default
+    database: toy_app_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *default
+    database: toy_app_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *default
+    database: toy_app_production_cable
+    migrations_paths: db/cable_migrate
