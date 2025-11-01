@@ -22,6 +22,7 @@ group :development, :test do
   gem 'reline'
   # debug gem は Ruby 3.1 以降にバンドルされていますが、最新版を指定するために含めます
   gem "debug", platforms: %i[ mri mingw x64_mingw ]
+  gem "rubocop-rails-omakase"
 end
 
 group :development do

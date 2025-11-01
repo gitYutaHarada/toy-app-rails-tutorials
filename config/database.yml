@@ -10,7 +10,7 @@ default: &default
   timeout: 5000
   username: postgres
   password: "yuta101075" # <-- 【重要】インストール時に設定したパスワードに変更してください
-  host: localhost
+  host: 127.0.0.1
 
 development:
   <<: *default
