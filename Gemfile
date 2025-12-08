@@ -38,7 +38,7 @@ end
 group :test do
   gem "capybara"
   # webdrivers gem は不要になったため削除しました
-  gem "selenium-webdriver", "~> 4.38" # Rails 8.1.1 リリース時点での最新版
+  gem "selenium-webdriver", "~> 4.39" # Rails 8.1.1 リリース時点での最新版
   gem "rails-controller-testing"
   gem "minitest", "~> 5.26" # Rails 8.1.1 リリース時点での最新版
   gem "minitest-reporters"
